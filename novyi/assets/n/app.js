@@ -38,3 +38,20 @@
   dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
   dlg.querySelector('button').addEventListener('click',function(){dlg.close()});
 })();
+
+(function(){document.querySelectorAll('.g360').forEach(function(g){var q=g.querySelector('.gal__b'),v=g.querySelector('.v360'),cv=v.querySelector('canvas'),cx=cv.getContext('2d'),bt=g.querySelector('.gal__t button'),N=+v.dataset.frames,dir=v.dataset.f+(innerWidth<=700?'/s/':'/b/'),TURN=14000,fr=[],ok=false,pos=0,last=-1,drag=null,off=matchMedia('(prefers-reduced-motion:reduce)').matches,wait=0,seen=true,t0=0,raf=0;
+function draw(){var k=Math.floor(pos);if(k===last)return;last=k;cx.drawImage(fr[k],0,0,cv.width,cv.height)}
+function set(p){pos=(p%N+N)%N;if(ok)draw()}
+function tick(t){raf=0;var d=Math.min(t-t0,100);t0=t;if(!drag&&!off&&t>wait)set(pos+d/TURN*N);run()}
+function run(){if(ok&&seen&&!raf&&q.classList.contains('is360')&&!document.hidden)raf=requestAnimationFrame(tick)}
+function load(){var n=0;for(var i=0;i<N;i++){var x=new Image();x.onload=function(){if(++n===N){cv.width=fr[0].naturalWidth;cv.height=fr[0].naturalHeight;ok=true;draw();v.classList.add('go');t0=performance.now();run()}};x.src=dir+('00'+i).slice(-3)+'.webp';fr.push(x)}}
+if(document.readyState==='complete')load();else addEventListener('load',load);
+if('IntersectionObserver' in window)new IntersectionObserver(function(e){seen=e[e.length-1].isIntersecting;run()}).observe(v);
+document.addEventListener('visibilitychange',run);
+v.addEventListener('pointerdown',function(e){if(!ok||e.button)return;drag={x:e.clientX,p:pos,m:0};v.setPointerCapture(e.pointerId)});
+v.addEventListener('pointermove',function(e){if(!drag)return;var d=e.clientX-drag.x;drag.m=Math.max(drag.m,Math.abs(d));if(drag.m>4)v.classList.add('used');set(drag.p-d/v.getBoundingClientRect().width*N*.9)});
+v.addEventListener('pointerup',function(){if(!drag)return;if(drag.m<5)off=!off;else off=false;drag=null;wait=performance.now()+(off?0:1200)});
+v.addEventListener('pointercancel',function(){drag=null});
+['touchstart','touchend'].forEach(function(n){v.addEventListener(n,function(e){e.stopPropagation()},{passive:true})});
+v.addEventListener('keydown',function(e){var d={ArrowLeft:-4,ArrowRight:4}[e.key];if(d){e.preventDefault();v.classList.add('used');set(pos+d);wait=performance.now()+3000}else if(e.key===' '){e.preventDefault();off=!off}});
+new MutationObserver(function(){q.classList.toggle('is360',bt.classList.contains('on'));run()}).observe(bt,{attributes:true,attributeFilter:['class']})})})();
