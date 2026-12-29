@@ -407,6 +407,9 @@ h2{font-size:clamp(28px,3vw,44px)}
 /* сторінка машини: фото на білому, без плитки */
 .gal.equipment .gal__b{background:#fff}.gal.equipment .gal__b>img{padding:0}
 .gal.equipment .gal__t button{background:#fff;border-color:#e3e6f1}.gal.equipment .gal__t button.on,.gal.equipment .gal__t button:hover{border-color:var(--pink)}
+.lead2 .sk{margin:18px 0 8px}
+.top2+.rel{padding-top:clamp(44px,5vw,76px)}
+@media(min-width:1001px) and (max-width:1110px){.hd nav{gap:13px;font-size:15px}.hd .logo b,.hd .logo span{font-size:14px}.reach{gap:16px;font-size:15px}.hd{gap:16px}}
 
 /* оберт 360° */
 .g360 .gal__t{grid-template-columns:repeat(4,1fr)}.g360 .gal__t button{position:relative}.g360 .gal__t i{position:absolute;right:8px;bottom:6px;padding:1px 7px;border-radius:7px;background:var(--deep);color:#fff;font-style:normal;font-size:13px;line-height:1.5}
