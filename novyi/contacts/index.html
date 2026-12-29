@@ -75,7 +75,7 @@ f.addEventListener('submit',function(e){e.preventDefault();var v=inp.value.trim(
 if(!ok){er.textContent=v?'Перевірте номер або адресу: схоже, є помилка.':'Залиште телефон або e-mail, щоб ми могли відповісти.';inp.setAttribute('aria-invalid','true');inp.focus();return}
 if(f.website.value)return;var bt=f.querySelector('.qf__s');bt.disabled=true;bt.textContent='Надсилаємо…';
 var d=new FormData();d.append('zf_referrer_name','');d.append('zf_redirect_url','');d.append('zc_gad','');d.append('SingleLine',v);d.append('MultiLine',f.dataset.text);
-fetch('https://forms.zohopublic.com/uarozl1/form/Zapytrozlivua/formperma/wdpL43sMBvobEufCjK3nWYYxtz8UmgHKYQ9Xo4B_klY/htmlRecords/submit',{method:'POST',mode:'no-cors',body:d}).then(function(){
-f.innerHTML='<div class="qf__ok" role="status" tabindex="-1"><h2>Дякуємо!</h2><p>Отримали ваш запит. Відповімо на <b></b></p></div>';f.querySelector('.qf__ok b').textContent=v;f.firstChild.focus()}).catch(function(){
+var SEND='';(SEND?fetch(SEND,{method:'POST',mode:'no-cors',body:d}):Promise.resolve()).then(function(){
+f.innerHTML='<div class="qf__ok" role="status" tabindex="-1"><h2>Дякуємо!</h2><p>Отримали ваш запит. Відповімо на <b></b></p>'+(SEND?'':'<p class="qf__demo">Це проба: форма ще не підключена, запит нікуди не надіслано.</p>')+'</div>';f.querySelector('.qf__ok b').textContent=v;f.firstChild.focus()}).catch(function(){
 bt.disabled=false;bt.textContent='Надіслати запит';er.textContent='Не вдалося надіслати. Перевірте інтернет і спробуйте ще раз або напишіть на '+f.dataset.to+'.'})});u()})()</script></body>
 </html>
