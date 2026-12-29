@@ -1365,3 +1365,10 @@ margin-top: 10px;
 
 
 
+
+.mail-link{float:right;color:#fff;font-size:1.25em;line-height:1.4;margin-right:calc(3% + 2em);transition:.4s}
+.mail-link:hover{color:#cdcdfe}
+.mail-link svg{display:none;vertical-align:middle;fill:none}
+.footer__top .mail-link{font-size:1.42em;line-height:inherit}
+@media(max-width:1023px){.top .mail-link{position:absolute;top:0;right:66px;margin:0;padding:23px 12px;line-height:0;z-index:5}.top .mail-link svg{display:inline-block}.top .mail-link span{display:none}.top .tel-link:first-of-type{margin-right:100px}}
+@media(max-width:767px){.footer__top .mail-link{float:none;font-size:1.3em}}
