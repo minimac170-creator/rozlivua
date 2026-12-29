@@ -401,7 +401,7 @@ h2{font-size:clamp(28px,3vw,44px)}
 .gear .plates .card p,.gear .plates .card .more{display:none}
 .lead2{display:flex;flex-direction:column}.lead2 .act{order:-1;margin:0 0 18px}.lead2 .act .btn{width:100%}
 .hero .act .btn,.v .act .btn{width:100%}
-.foot a{display:inline-block;padding-block:5px}
+.foot a:not(.btn){display:inline-block;padding-block:5px}
 }
 @media(max-width:385px){.gear .plates .h3{font-size:14.5px}.gear .plates .card{padding-inline:10px 6px!important}}
 /* сторінка машини: фото на білому, без плитки */
