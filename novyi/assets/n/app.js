@@ -7,6 +7,10 @@
     function s(i){n=(i+p.length)%p.length;p.forEach(function(e,k){e.classList.toggle('on',k===n)});b.forEach(function(e,k){e.classList.toggle('on',k===n)})}
     b.forEach(function(e,k){e.addEventListener('click',function(){s(k)})});var q=g.querySelector('.gal__b');
     q.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});q.addEventListener('touchend',function(e){var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>40)s(n+(d<0?1:-1))})});
+  var rq=document.getElementById('req');
+  if(rq){var upd=function(){var t='Добрий день! Хочу дізнатися ціну.';['Продукт','Тара','Продуктивність'].forEach(function(n){var c=rq.querySelector('input[name="'+n+'"]:checked');if(c)t+='\n'+n+': '+c.value+(n==='Продуктивність'&&/\d/.test(c.value)?' пляшок на годину':'')});
+    rq.querySelector('[data-go=mail]').href='mailto:'+rq.dataset.mail+'?subject='+encodeURIComponent('Запит ціни з сайту')+'&body='+encodeURIComponent(t.replace(/\n/g,'\r\n'));
+    rq.querySelector('[data-go=wa]').href='https://wa.me/'+rq.dataset.wa+'?text='+encodeURIComponent(t)};rq.addEventListener('change',upd);rq.addEventListener('submit',function(e){e.preventDefault()});upd()}
   var au=document.querySelector('.auto');
   if(au){var g=[].slice.call(au.querySelectorAll('.stage a')),ls=[].slice.call(au.querySelectorAll('.cap span,.dots i,.strip a,.list a')),st=au.querySelector('.stage'),k=0,hold=false,x0=null;
     var go=function(i){k=(i+g.length)%g.length;g.forEach(function(e,j){e.classList.toggle('on',j===k);});ls.forEach(function(e,j){e.classList.toggle('on',j%g.length===k)})};
