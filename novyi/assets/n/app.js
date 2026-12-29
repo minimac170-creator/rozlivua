@@ -1,0 +1,36 @@
+(function(){
+  var h=document.querySelector('.hd'),bu=document.querySelector('.burger');
+  function close(){h.classList.remove('open');bu.setAttribute('aria-expanded','false')}
+  bu.addEventListener('click',function(){bu.setAttribute('aria-expanded',h.classList.toggle('open'))});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&h.classList.contains('open')){close();bu.focus()}});
+  document.querySelectorAll('.gal').forEach(function(g){var b=[].slice.call(g.querySelectorAll('.gal__t button')),p=[].slice.call(g.querySelectorAll('.gal__b img')),n=0,x0=null;
+    function s(i){n=(i+p.length)%p.length;p.forEach(function(e,k){e.classList.toggle('on',k===n)});b.forEach(function(e,k){e.classList.toggle('on',k===n)})}
+    b.forEach(function(e,k){e.addEventListener('click',function(){s(k)})});var q=g.querySelector('.gal__b');
+    q.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});q.addEventListener('touchend',function(e){var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>40)s(n+(d<0?1:-1))})});
+  var au=document.querySelector('.auto');
+  if(au){var g=[].slice.call(au.querySelectorAll('.stage a')),ls=[].slice.call(au.querySelectorAll('.cap span,.dots i,.strip a,.list a')),st=au.querySelector('.stage'),k=0,hold=false,x0=null;
+    var go=function(i){k=(i+g.length)%g.length;g.forEach(function(e,j){e.classList.toggle('on',j===k);});ls.forEach(function(e,j){e.classList.toggle('on',j%g.length===k)})};
+    var t,run=function(){clearInterval(t);t=setInterval(function(){if(!hold&&!document.hidden)go(k+1)},4500)};
+    if(!matchMedia('(prefers-reduced-motion:reduce)').matches)run();
+    st.addEventListener('mouseenter',function(){hold=true});st.addEventListener('mouseleave',function(){hold=false});
+    st.addEventListener('focusin',function(){hold=true});st.addEventListener('focusout',function(){hold=false});
+    st.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+    st.addEventListener('touchend',function(e){var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>45){go(k+(d<0?1:-1));if(t)run()}})}
+  var sl=document.querySelectorAll('.slides img'),wh=document.querySelectorAll('.where span'),q=0;
+  if(sl.length&&!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(function(){if(document.hidden)return;q=(q+1)%sl.length;[sl,wh].forEach(function(z){z.forEach(function(e,j){e.classList.toggle('on',j===q)})})},7000);
+  document.querySelectorAll('.sl').forEach(function(v){var a=[].slice.call(v.querySelectorAll('.stage a')),b=[].slice.call(v.querySelectorAll('.tabs button')),n=0;function s(i){n=(i+a.length)%a.length;a.forEach(function(e,k){e.classList.toggle('on',k===n)});b.forEach(function(e,k){e.classList.toggle('on',k===n)})}b.forEach(function(e,k){e.addEventListener('click',function(){s(k)})});var p=v.querySelector('.pr'),x=v.querySelector('.nx');if(p){p.addEventListener('click',function(){s(n-1)});x.addEventListener('click',function(){s(n+1)})}});
+  // цифри дораховуються один раз, коли їх видно
+  if('IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+    var ob=new IntersectionObserver(function(es){es.forEach(function(en){if(!en.isIntersecting)return;ob.unobserve(en.target);
+      var el=en.target,to=+el.dataset.n,s=el.dataset.s||'',t0=performance.now();
+      (function f(t){var k=Math.min(1,(t-t0)/1100);k=1-Math.pow(1-k,3);el.textContent=Math.round(to*k)+s;if(k<1)requestAnimationFrame(f)})(t0)})},{threshold:.6});
+    document.querySelectorAll('[data-n]').forEach(function(e){ob.observe(e)});
+  }
+
+  var dlg=document.querySelector('dialog'),frame=dlg.querySelector('iframe');
+  document.querySelectorAll('[data-v]').forEach(function(a){a.addEventListener('click',function(e){
+    if(!dlg.showModal||e.metaKey||e.ctrlKey)return;e.preventDefault();frame.title=a.dataset.t;frame.src='https://www.youtube-nocookie.com/embed/'+a.dataset.v+'?autoplay=1&rel=0';dlg.showModal()})});
+  dlg.addEventListener('close',function(){frame.removeAttribute('src')});
+  dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
+  dlg.querySelector('button').addEventListener('click',function(){dlg.close()});
+})();
